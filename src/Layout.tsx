@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import CustomCursor from './components/Cursor';
+import RagAssistant from './components/RagAssistant';
 
 export default function Layout() {
   const [darkMode, setDarkMode] = useState(false);
@@ -51,6 +52,10 @@ export default function Layout() {
             <Link to="/briefing" className="group relative font-label-caps text-label-caps text-on-surface-variant dark:text-secondary-fixed-dim hover:text-primary dark:hover:text-tertiary-fixed-dim transition-colors duration-500 py-1">
               Technical Briefing
               <span aria-hidden="true" className="absolute bottom-0 left-0 w-0 h-[1px] bg-primary dark:bg-tertiary-fixed-dim transition-all duration-500 ease-out group-hover:w-full"></span>
+            </Link>
+            <Link to="/assistant" className="group relative font-label-caps text-label-caps text-tertiary dark:text-tertiary-fixed-dim hover:text-primary dark:hover:text-inverse-on-surface transition-colors duration-500 py-1">
+              Technical AI
+              <span aria-hidden="true" className="absolute bottom-0 left-0 w-0 h-[1px] bg-tertiary dark:bg-tertiary-fixed-dim transition-all duration-500 ease-out group-hover:w-full"></span>
             </Link>
           </nav>
 
@@ -119,6 +124,7 @@ export default function Layout() {
                 <Link onClick={() => setMobileMenuOpen(false)} to="/archive" className="font-label-caps text-sm text-on-surface">The History</Link>
                 <Link onClick={() => setMobileMenuOpen(false)} to="/laboratory" className="font-label-caps text-sm text-on-surface">The Laboratory</Link>
                 <Link onClick={() => setMobileMenuOpen(false)} to="/briefing" className="font-label-caps text-sm text-primary">Technical Briefing</Link>
+                <Link onClick={() => setMobileMenuOpen(false)} to="/assistant" className="font-label-caps text-sm text-tertiary">Technical AI</Link>
               </div>
             </motion.nav>
           )}
@@ -176,6 +182,7 @@ export default function Layout() {
           </nav>
         </div>
       </footer>
+      <RagAssistant />
     </div>
   );
 }

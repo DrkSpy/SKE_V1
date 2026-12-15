@@ -5,9 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/ingest.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "rag:ingest": "node scripts/ingest.mjs",
+    "test": "node --test tests/rag.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

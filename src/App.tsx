@@ -6,6 +6,7 @@ import Archive from "./pages/Archive";
 import Laboratory from "./pages/Laboratory";
 import Briefing from "./pages/Briefing";
 import Products from "./pages/Products";
+import Assistant from "./pages/Assistant";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -28,6 +29,7 @@ function App() {
           <Route path="laboratory" element={<Laboratory />} />
           <Route path="briefing" element={<Briefing />} />
           <Route path="products" element={<Products />} />
+          <Route path="assistant" element={<Assistant />} />
         </Route>
       </Routes>
     </BrowserRouter>
